@@ -6,5 +6,6 @@ scikit-learn>=1.3
 matplotlib>=3.8
 numpy>=1.26
 pillow>=10
-gradio>=5
+onnx>=1.15
+onnxruntime>=1.17
 pytest

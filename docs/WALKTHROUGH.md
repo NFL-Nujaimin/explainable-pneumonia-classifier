@@ -11,8 +11,8 @@ xpc/metrics.py       AUC, sensitivity, specificity, balanced accuracy
 xpc/explain.py       Grad-CAM, Integrated Gradients, random control (Captum)
 xpc/faithfulness.py  deletion curve and its AUC
 evaluate_xai.py      runs the comparison, bootstrap CIs, figures
-prepare_space.py     copies model + code + example images into app/
-app/app.py           Gradio demo for Hugging Face Spaces
+export_space.py      ONNX export, Grad-CAM check, pre-computed IG for the demo
+space/index.html     browser demo for Hugging Face Spaces (static)
 tests/test_smoke.py  checks that run without the dataset
 ```
 
@@ -114,15 +114,28 @@ way to compare two methods on the same test set.
 This is the argument behind ROAR (Hooker et al., NeurIPS 2019), which retrains the model
 on deleted images. Mention it if asked "what's wrong with your metric?".
 
-## 6. Demo (`app/app.py`)
+## 6. Demo (`export_space.py`, `space/index.html`)
 
-`prepare_space.py` copies the checkpoint, the `xpc` package and 6 test images into `app/`.
-`app.py` loads the model once, then for each upload: grayscale, resize to 64, normalise,
-predict, run both explainers, and overlay them. Grad-CAM uses the `jet` colour map;
-IG uses `bwr` (red = for the prediction, blue = against) with opacity proportional to
-magnitude so the background stays readable.
+Hugging Face now charges for Spaces that run Python, so the demo is a **static** page
+and the model runs in the visitor's browser with ONNX Runtime Web.
 
-The `app/README.md` front-matter is what Hugging Face reads to build the Space.
+`export_space.py` wraps the model in `LogitsAndCam`, which returns two outputs: the
+logits and a Grad-CAM map for each class. A neat trick makes this possible without
+gradients. After `layer4` the network only does global average pooling and one linear
+layer, so `logit_c = Σ_k w_ck · mean(A_k) + b_c`. The gradient of `logit_c` with respect to
+every position of feature map `A_k` is therefore the constant `w_ck / (H·W)`, Grad-CAM's
+channel weight is that same constant, and Grad-CAM becomes `ReLU(Σ_k w_ck A_k)` (a
+positive scale does not matter after normalising). This is the original CAM of Zhou et al.
+(CVPR 2016); Grad-CAM generalises it to architectures where the shortcut does not hold.
+The script checks the result against Captum before exporting.
+
+Integrated Gradients cannot be done this way because it needs gradients at 64 points
+along a path, so the script pre-computes IG overlays for the six example images.
+
+`index.html` loads `model.onnx`, converts an image to 64x64 grayscale with the same
+luminance weights as PIL, normalises it, runs the model, applies softmax, and draws the
+Grad-CAM map of the predicted class with a `jet` colour map. The `space/README.md`
+front-matter (`sdk: static`) is what Hugging Face reads to serve the page.
 
 ---
 
