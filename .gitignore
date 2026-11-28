@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+data/
+checkpoints/
+app/xpc/
+app/resnet18_pneumonia.pt
+.ipynb_checkpoints/
+.DS_Store
