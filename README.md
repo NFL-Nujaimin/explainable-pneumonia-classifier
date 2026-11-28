@@ -5,7 +5,7 @@ This project trains a ResNet-18 to detect pneumonia on PneumoniaMNIST, explains 
 predictions with two popular attribution methods, and then *tests* those explanations
 with a deletion-curve faithfulness metric against a random baseline.
 
-[![Hugging Face Space](https://img.shields.io/badge/demo-Hugging%20Face%20Spaces-yellow)](https://huggingface.co/spaces/NFL-Nujaimin/explainable-pneumonia-classifier)
+[![Live demo](https://img.shields.io/badge/live%20demo-Hugging%20Face%20Spaces-yellow)](https://huggingface.co/spaces/NFL-Nujaimin/explainable-pneumonia-classifier)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![PyTorch](https://img.shields.io/badge/PyTorch-Captum-ee4c2c)
 ![License](https://img.shields.io/badge/license-MIT-green)
@@ -14,9 +14,9 @@ with a deletion-curve faithfulness metric against a random baseline.
 
 ![Example explanations](results/examples.png)
 
-<details><summary>Screenshot of the Gradio demo</summary>
+<details><summary>Screenshot of the live demo (runs in the browser)</summary>
 
-![Gradio demo](results/demo.png)
+![Live demo](results/demo.png)
 
 </details>
 
@@ -96,8 +96,8 @@ python -m pytest -q          # smoke tests, no data needed
 python train.py              # downloads PneumoniaMNIST (64 px), trains, writes results/metrics.json
 python evaluate_xai.py       # Grad-CAM vs IG vs random, writes results/*.png and xai_metrics.json
 python update_readme.py      # writes the numbers into the Results section
-python prepare_space.py      # copies model, code and example images into app/
-cd app && python app.py      # local Gradio demo
+python export_space.py       # exports the model to ONNX and builds the browser demo in space/
+cd space && python -m http.server   # open http://localhost:8000
 ```
 
 ## Project structure
@@ -106,8 +106,8 @@ cd app && python app.py      # local Gradio demo
 xpc/            library code: data, model, metrics, explain, faithfulness
 train.py        training and test evaluation
 evaluate_xai.py faithfulness comparison and figures
-prepare_space.py builds the Hugging Face Space in app/
-app/            Gradio app (deployed to Hugging Face Spaces)
+export_space.py  ONNX export + pre-computed IG for the browser demo
+space/          static web demo (deployed to Hugging Face Spaces)
 docs/           code walkthrough
 tests/          smoke tests
 ```
