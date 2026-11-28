@@ -1,7 +1,0 @@
---extra-index-url https://download.pytorch.org/whl/cpu
-torch
-torchvision
-captum==0.9.0
-matplotlib
-numpy
-pillow
