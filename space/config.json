@@ -1,0 +1,41 @@
+{
+ "size": 64,
+ "mean": 0.5,
+ "std": 0.5,
+ "classes": [
+  "normal",
+  "pneumonia"
+ ],
+ "examples": [
+  {
+   "file": "normal_1.png",
+   "true": "normal",
+   "pred": "normal"
+  },
+  {
+   "file": "normal_2.png",
+   "true": "normal",
+   "pred": "pneumonia"
+  },
+  {
+   "file": "normal_3.png",
+   "true": "normal",
+   "pred": "normal"
+  },
+  {
+   "file": "pneumonia_1.png",
+   "true": "pneumonia",
+   "pred": "pneumonia"
+  },
+  {
+   "file": "pneumonia_2.png",
+   "true": "pneumonia",
+   "pred": "pneumonia"
+  },
+  {
+   "file": "pneumonia_3.png",
+   "true": "pneumonia",
+   "pred": "pneumonia"
+  }
+ ]
+}
